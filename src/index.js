@@ -5,7 +5,7 @@ import { z } from "zod";
 
 const BASE_URL = (process.env.GSTINAPI_BASE_URL || "https://www.gstinapi.in").replace(/\/+$/, "");
 const NO_KEY_MESSAGE =
-  "GSTINAPI_API_KEY is not set. Get a free key (up to 75 free lookups, no card required) at " +
+  "GSTINAPI_API_KEY is not set. Get a free key (75 free credits, no card required; 25 more with your first pack) at " +
   "https://www.gstinapi.in/register, then add it to this MCP server's env config.";
 
 // Every tool below is a thin pass-through to the REST API documented at
@@ -155,7 +155,7 @@ const TOOLS = [
   },
 ];
 
-const server = new McpServer({ name: "gstinapi", version: "1.1.0" });
+const server = new McpServer({ name: "gstinapi", version: "1.1.1" });
 
 for (const t of TOOLS) {
   server.tool(t.name, t.description, t.schema, async (args) => {
