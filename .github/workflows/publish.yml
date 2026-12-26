@@ -1,0 +1,42 @@
+# Publishes to npm, then to the official MCP registry, when a tag like v1.2.3 is pushed.
+# No token is stored: both trust this workflow through GitHub OIDC.
+# The package's Trusted Publisher on npmjs.com must name this file: publish.yml
+name: Publish to npm and MCP registry
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # Trusted Publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@latest
+      - name: Tag must match package.json, server.json and manifest.json
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          s="v$(node -p "require('./server.json').version")"
+          m="v$(node -p "require('./manifest.json').version")"
+          for x in "$v" "$s" "$m"; do
+            if [ "$x" != "$GITHUB_REF_NAME" ]; then
+              echo "Tag $GITHUB_REF_NAME does not match a version file ($v / $s / $m)"; exit 1
+            fi
+          done
+      - run: npm ci
+      - run: node --check src/index.js
+      - run: npm publish
+      - name: Publish to the MCP registry
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
