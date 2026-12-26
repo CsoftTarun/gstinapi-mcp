@@ -44,7 +44,7 @@
     "api_key": {
       "type": "string",
       "title": "gstinapi.in API key",
-      "description": "Your gstinapi.in API key. Free at https://www.gstinapi.in/register: up to 75 free lookups, no card required.",
+      "description": "Your gstinapi.in API key. Free at https://www.gstinapi.in/register. 75 free credits, no card required. 25 more with your first pack.",
       "sensitive": true,
       "required": true
     }

@@ -6,7 +6,7 @@ This is a thin wrapper around the REST API at [gstinapi.in/docs](https://www.gst
 
 ## Setup
 
-1. Get a free API key — up to 75 free lookups (10 on signup, 65 more across three setup steps), no card required, never expire: https://www.gstinapi.in/register
+1. Get a free API key at https://www.gstinapi.in/register. 75 free credits, no card required. 25 more with your first pack.
 2. Add this server to your MCP client config, e.g. for Claude Desktop / Claude Code (`claude_desktop_config.json` or `.mcp.json`):
 
 ```json
@@ -56,6 +56,14 @@ More from gstinapi.in:
 ## Billing
 
 Pay-per-use credits on your gstinapi.in account, no separate charge for this MCP server. Pricing: https://www.gstinapi.in/pricing
+
+## About gstinapi.in
+
+This server exposes the lookup tools listed above. The REST API behind it covers more on the same key: GSTIN verification, PAN to GSTIN search, return filing history, vendor monitoring, bulk Excel verification, e-way bill, e-invoice, HSN/SAC lookup, GSTR-1 and GSTR-3B filing, the GSTR-2B ITC statement and purchase register reconciliation.
+
+- Facts (who runs it, usage counts with their date, pricing, limits): https://www.gstinapi.in/facts
+- Status page: https://www.gstinapi.in/status
+- API documentation: https://www.gstinapi.in/docs
 
 ## License
 
