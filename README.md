@@ -1,12 +1,12 @@
 # gstinapi-mcp
 
-An [MCP](https://modelcontextprotocol.io) server for [gstinapi.in](https://www.gstinapi.in) — GSTIN verification, GST return/compliance history and HSN/SAC code lookup, callable directly from Claude and other MCP clients.
+An [MCP](https://modelcontextprotocol.io) server for [gstinapi.in](https://www.gstinapi.in) — GSTIN verification, GST return/compliance history, HSN/SAC code lookup, Udyam (MSME) validation and company (CIN) checks, callable directly from Claude and other MCP clients.
 
 This is a thin wrapper around the REST API at [gstinapi.in/docs](https://www.gstinapi.in/docs). It holds no logic of its own — every tool call is one authenticated HTTP request, and the response is returned as-is.
 
 ## Setup
 
-1. Get a free API key — up to 100 free lookups (25 on signup, 25 for each of three setup steps), no card required: https://www.gstinapi.in/register
+1. Get a free API key — up to 75 free lookups (10 on signup, 65 more across three setup steps), no card required, never expire: https://www.gstinapi.in/register
 2. Add this server to your MCP client config, e.g. for Claude Desktop / Claude Code (`claude_desktop_config.json` or `.mcp.json`):
 
 ```json
@@ -35,6 +35,9 @@ No install step — `npx` fetches it on first use.
 | `get_gstin_filing_preference` | Monthly vs quarterly (QRMP), quarter by quarter |
 | `lookup_hsn_code` | Official description for an HSN/SAC code |
 | `search_hsn_codes` | Find HSN/SAC codes from a description |
+| `verify_udyam` | Validate a Udyam registration number: size class, activity, addresses (7 credits, paid accounts) |
+| `search_company` | Find a company or LLP by name: CIN/LLPIN and register status (6 credits, paid accounts) |
+| `verify_cin` | Verify a CIN: registered name and ROC (3 credits, no-record free, paid accounts) |
 | `get_usage_stats` | Today's call count for the key (free) |
 
 Full field-level reference: https://www.gstinapi.in/docs

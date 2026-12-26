@@ -1,0 +1,56 @@
+{
+  "manifest_version": "0.3",
+  "name": "gstinapi-mcp",
+  "display_name": "gstinapi.in: GSTIN verification",
+  "version": "1.1.0",
+  "description": "Verify Indian GSTINs live against the GST network, get GST return filing history, look up HSN/SAC codes, validate Udyam (MSME) numbers and check companies by CIN or name.",
+  "long_description": "Every GSTIN lookup queries the GST network live (nothing is cached) and returns the legal and trade name, registration status, taxpayer type and registered address. It also returns GSTR-1 and GSTR-3B filing history, looks up HSN/SAC codes, validates Udyam (MSME) registration numbers and checks companies on the company register by CIN or name. Needs a gstinapi.in API key: up to 75 free lookups, no card required, at https://www.gstinapi.in/register.",
+  "author": {
+    "name": "Tarun Soft Consultancy",
+    "url": "https://www.gstinapi.in"
+  },
+  "homepage": "https://www.gstinapi.in",
+  "documentation": "https://www.gstinapi.in/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CsoftTarun/gstinapi-mcp"
+  },
+  "license": "MIT",
+  "keywords": ["gstin", "gst", "india", "verification", "hsn", "kyb", "vendor-onboarding"],
+  "server": {
+    "type": "node",
+    "entry_point": "src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/index.js"],
+      "env": {
+        "GSTINAPI_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "verify_gstin", "description": "Live registration lookup: legal name, status, taxpayer type, address" },
+    { "name": "get_gstin_returns", "description": "GSTR-1/3B filing history for a financial year" },
+    { "name": "get_gstin_compliance", "description": "Filing history summarised: counts, lag, last period" },
+    { "name": "get_gstin_filing_preference", "description": "Monthly vs quarterly (QRMP), quarter by quarter" },
+    { "name": "lookup_hsn_code", "description": "Official description for an HSN/SAC code" },
+    { "name": "search_hsn_codes", "description": "Find HSN/SAC codes from a description" },
+    { "name": "verify_udyam", "description": "Validate a Udyam registration number: size class, activity, addresses (7 credits, paid accounts)" },
+    { "name": "search_company", "description": "Find a company or LLP by name: CIN/LLPIN and register status (6 credits, paid accounts)" },
+    { "name": "verify_cin", "description": "Verify a CIN: registered name and ROC (3 credits, no-record free, paid accounts)" },
+    { "name": "get_usage_stats", "description": "Today's call count for the key (free)" }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "gstinapi.in API key",
+      "description": "Your gstinapi.in API key. Free at https://www.gstinapi.in/register: up to 75 free lookups, no card required.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}
