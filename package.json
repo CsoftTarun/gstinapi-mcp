@@ -1,6 +1,6 @@
 {
   "name": "gstinapi-mcp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "MCP server for gstinapi.in — GSTIN verification, GST return/compliance/filing-preference history, HSN/SAC code lookup, Udyam (MSME) validation and company (CIN) checks, for use from Claude and other MCP clients.",
   "mcpName": "io.github.CsoftTarun/gstinapi-mcp",
   "type": "module",

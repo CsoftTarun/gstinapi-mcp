@@ -155,7 +155,7 @@ const TOOLS = [
   },
 ];
 
-const server = new McpServer({ name: "gstinapi", version: "1.1.1" });
+const server = new McpServer({ name: "gstinapi", version: "1.1.2" });
 
 for (const t of TOOLS) {
   server.tool(t.name, t.description, t.schema, async (args) => {

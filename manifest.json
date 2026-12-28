@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "gstinapi-mcp",
   "display_name": "gstinapi.in: GSTIN verification",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Verify Indian GSTINs live against the GST network, get GST return filing history, look up HSN/SAC codes, validate Udyam (MSME) numbers and check companies by CIN or name.",
   "long_description": "Every GSTIN lookup queries the GST network live (nothing is cached) and returns the legal and trade name, registration status, taxpayer type and registered address. It also returns GSTR-1 and GSTR-3B filing history, looks up HSN/SAC codes, validates Udyam (MSME) registration numbers and checks companies on the company register by CIN or name. Needs a gstinapi.in API key: up to 75 free lookups, no card required, at https://www.gstinapi.in/register.",
   "author": {
